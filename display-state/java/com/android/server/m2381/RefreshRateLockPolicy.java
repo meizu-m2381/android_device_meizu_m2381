@@ -15,8 +15,9 @@ final class RefreshRateLockPolicy {
             float minRefreshRate,
             float defaultPeakRefreshRate,
             float maxSupportedRefreshRate,
-            boolean lowPowerMode) {
-        if (lowPowerMode) {
+            boolean lowPowerMode,
+            boolean dozing) {
+        if (lowPowerMode || dozing) {
             return false;
         }
         float effectiveMin = resolveMin(minRefreshRate, maxSupportedRefreshRate);
