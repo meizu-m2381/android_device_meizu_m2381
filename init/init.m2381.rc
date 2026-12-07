@@ -8,6 +8,9 @@
 on init
     write /sys/power/mem_sleep deep
 
+on property:vendor.post_boot.parsed=1
+    write /sys/power/mem_sleep deep
+
 on property:init.svc.kernel-post-boot=stopped
     write /sys/power/mem_sleep deep
 

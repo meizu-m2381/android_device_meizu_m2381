@@ -111,7 +111,7 @@ LOCAL_MODULE_CLASS := ETC
 LOCAL_MODULE_PATH := $(TARGET_OUT_VENDOR)/etc/selinux
 LOCAL_MODULE_STEM := vendor_service_contexts
 LOCAL_VENDOR_MODULE := true
-LOCAL_OVERRIDES_MODULES := vendor_service_contexts mz_vendor_etc_selinux_vendor_service_contexts
+LOCAL_OVERRIDES_MODULES := vendor_service_contexts
 m2381_service_contexts := $(call intermediates-dir-for,ETC,$(LOCAL_MODULE))/generated/vendor_service_contexts
 $(m2381_service_contexts): vendor/meizu/m2381/proprietary/vendor/etc/selinux/vendor_service_contexts $(LOCAL_PATH)/sepolicy/vendor/service_contexts
 	@mkdir -p $(dir $@)

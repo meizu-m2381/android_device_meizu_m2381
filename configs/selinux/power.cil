@@ -1,3 +1,6 @@
 ; Mirror the SM8550 Power HAL client membership in the installed API 33 policy.
 ; LineageOS Gerrit change 506479.
 (typeattributeset hal_graphics_composer_client (hal_power_default))
+
+; Allow init to restore deep platform suspend mode in init.m2381.rc.
+(allow init_33_0 vendor_sysfs_suspend (file (getattr open read write)))
