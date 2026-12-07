@@ -1,0 +1,42 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+release_config_contributions {
+    name: "release_config_contributions-m2381_aosp",
+    srcs: [
+        "release_configs/*.textproto",
+    ],
+}
+
+aconfig_value_set {
+    name: "aconfig_value_set-m2381_aosp-cp4a",
+    values: [
+        "aconfig-values-m2381_aosp-cp4a-com.android.internal.camera.flags",
+    ],
+}
+
+aconfig_values {
+    name: "aconfig-values-m2381_aosp-cp4a-com.android.internal.camera.flags",
+    package: "com.android.internal.camera.flags",
+    srcs: [
+        "aconfig/cp4a/com.android.internal.camera.flags/*_flag_values.textproto",
+    ],
+}
+
+aconfig_value_set {
+    name: "aconfig_value_set-m2381_aosp-trunk_staging",
+    values: [
+        "aconfig-values-m2381_aosp-trunk_staging-com.android.internal.camera.flags",
+    ],
+}
+
+aconfig_values {
+    name: "aconfig-values-m2381_aosp-trunk_staging-com.android.internal.camera.flags",
+    package: "com.android.internal.camera.flags",
+    srcs: [
+        "aconfig/trunk_staging/com.android.internal.camera.flags/*_flag_values.textproto",
+    ],
+}

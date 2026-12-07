@@ -288,4 +288,13 @@ WIFI_FEATURE_HOSTAPD_11AX := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
+# LineageOS/PixelOS includes BoardConfigQcom.mk via BoardConfigLineage.mk.
+# On standalone AOSP, PRODUCT_SOONG_NAMESPACES is read-only in BoardConfig, so
+# namespaces live in aosp_m2381.mk and Board-phase QCOM flags are loaded here.
+ifeq ($(wildcard vendor/lineage/config/BoardConfigLineage.mk),)
+ifneq ($(wildcard hardware/qcom-caf/common/qcom_boards.mk),)
+include $(DEVICE_PATH)/configs/aosp/BoardConfigQcomAosp.mk
+endif
+endif
+
 include vendor/meizu/m2381/BoardConfigVendor.mk

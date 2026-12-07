@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: Apache-2.0
+// Pure AOSP root-namespace bridge for prebuilt kernel headers, the `mkdir`
+// Soong module type, and QCOM WLAN HAL defaults; staged into
+// vendor/m2381-aosp-bridge only on standalone AOSP trees.
+
+bootstrap_go_package {
+    name: "soong-m2381-aosp-mkdir",
+    pkgPath: "m2381/soong/mkdir",
+    deps: [
+        "blueprint",
+        "blueprint-pathtools",
+        "soong",
+        "soong-android",
+    ],
+    srcs: [
+        "soong_mkdir/init.go",
+        "soong_mkdir/mkdir.go",
+    ],
+    pluginFor: ["soong_build"],
+}
+
+genrule {
+    name: "m2381_aosp_extracted_kernel_headers",
+    srcs: ["kernel-headers.tar.gz"],
+    out: [
+        "asm-generic/signal.h",
+        "asm/signal.h",
+        "linux/eventpoll.h",
+        "linux/msm_audio.h",
+    ],
+    cmd: "gzip -dc $(in) | tar -xf - --strip-components=2 -C $(genDir)",
+}
+
+cc_defaults {
+    name: "generated_kernel_header_defaults",
+    generated_headers: ["m2381_aosp_extracted_kernel_headers"],
+    export_generated_headers: ["m2381_aosp_extracted_kernel_headers"],
+    vendor_available: true,
+    recovery_available: true,
+}
+
+cc_library_headers {
+    name: "generated_kernel_headers",
+    defaults: ["generated_kernel_header_defaults"],
+}
+
+// Bridge root-namespace libwifi_hal to namespaced hardware/qcom-caf/wlan
+// without modifying either frameworks/opt/net/wifi or hardware/qcom-caf/wlan.
+cc_defaults {
+    name: "libwifi-hal-qcom",
+    whole_static_libs: [
+        "//hardware/qcom-caf/wlan/qcwcn:libwifi-hal-qcom",
+    ],
+    shared_libs: [
+        "//hardware/qcom-caf/wlan:libcld80211",
+        "libcrypto",
+    ],
+}
