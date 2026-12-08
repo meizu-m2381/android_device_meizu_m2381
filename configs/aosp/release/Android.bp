@@ -15,6 +15,7 @@ aconfig_value_set {
     name: "aconfig_value_set-m2381_aosp-cp4a",
     values: [
         "aconfig-values-m2381_aosp-cp4a-com.android.internal.camera.flags",
+        "aconfig-values-m2381_aosp-cp4a-com.android.systemui",
     ],
 }
 
@@ -26,10 +27,19 @@ aconfig_values {
     ],
 }
 
+aconfig_values {
+    name: "aconfig-values-m2381_aosp-cp4a-com.android.systemui",
+    package: "com.android.systemui",
+    srcs: [
+        "aconfig/cp4a/com.android.systemui/*_flag_values.textproto",
+    ],
+}
+
 aconfig_value_set {
     name: "aconfig_value_set-m2381_aosp-trunk_staging",
     values: [
         "aconfig-values-m2381_aosp-trunk_staging-com.android.internal.camera.flags",
+        "aconfig-values-m2381_aosp-trunk_staging-com.android.systemui",
     ],
 }
 
@@ -38,5 +48,13 @@ aconfig_values {
     package: "com.android.internal.camera.flags",
     srcs: [
         "aconfig/trunk_staging/com.android.internal.camera.flags/*_flag_values.textproto",
+    ],
+}
+
+aconfig_values {
+    name: "aconfig-values-m2381_aosp-trunk_staging-com.android.systemui",
+    package: "com.android.systemui",
+    srcs: [
+        "aconfig/trunk_staging/com.android.systemui/*_flag_values.textproto",
     ],
 }
