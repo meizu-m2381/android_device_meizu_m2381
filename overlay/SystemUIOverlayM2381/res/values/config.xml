@@ -5,8 +5,11 @@
 -->
 <resources>
     <bool name="config_vibrateOnIconAnimation">true</bool>
+    <bool name="custom_lockscreen_shortcuts_enabled">true</bool>
     <bool name="doze_double_tap_proximity_check">true</bool>
     <bool name="doze_display_state_supported">true</bool>
+    <bool name="flag_charging_ripple">true</bool>
+    <bool name="long_press_keyguard_customize_lockscreen_enabled">true</bool>
     <!-- Classify 5V/3A computer power as ordinary charging on M2381. -->
     <integer name="config_chargingFastThreshold">20000000</integer>
     <integer name="config_chargingFastThreshold_v2">20000000</integer>
