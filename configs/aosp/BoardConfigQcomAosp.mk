@@ -7,6 +7,7 @@ include hardware/qcom-caf/common/qcom_boards.mk
 include hardware/qcom-caf/common/qcom_defs.mk
 
 BOARD_USES_ADRENO := true
+BOARD_USES_FULL_RECOVERY_IMAGE ?= true
 TARGET_USES_QCOM_AUDIO_AR ?= true
 
 ifeq ($(AUDIO_FEATURE_ENABLED_AGM_HIDL),true)
