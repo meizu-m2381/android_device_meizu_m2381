@@ -14,11 +14,12 @@
     <bool name="config_dozePulsePickup">true</bool>
     <string name="config_dozeDoubleTapSensorType" translatable="false">com.meizu.sensor.double_tap</string>
     <bool name="config_enableAutoPowerModes">true</bool>
+    <bool name="config_enableBurnInProtection">true</bool>
     <bool name="config_enableHapticTextHandle">true</bool>
     <bool name="config_enableMultiUserUI">true</bool>
     <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
     <bool name="config_hotswapCapable">true</bool>
-    <bool name="config_intrusiveNotificationLed">true</bool>
+    <bool name="config_intrusiveNotificationLed">false</bool>
     <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
     <bool name="config_setColorTransformAccelerated">true</bool>
     <bool name="config_showNavigationBar">true</bool>
@@ -28,7 +29,7 @@
     <bool name="config_switch_phone_on_voice_reg_state_change">false</bool>
     <bool name="config_telephony5gNonStandalone">true</bool>
     <bool name="config_telephony5gStandalone">true</bool>
-    <bool name="config_useDevInputEventForAudioJack">true</bool>
+    <bool name="config_useDevInputEventForAudioJack">false</bool>
     <bool name="config_unplugTurnsOnScreen">true</bool>
     <bool name="config_voice_data_sms_auto_fallback">true</bool>
     <bool name="config_wifiDisplaySupportsProtectedBuffers">true</bool>
@@ -64,6 +65,8 @@
          off and reaches a visually matching white level with it on. -->
     <item name="config_screenBrightnessSettingMinimumFloat" type="dimen" format="float">0.003174603</item>
 
+    <string name="config_dataUsageSummaryComponent" translatable="false">com.android.settings/com.android.settings.Settings$DataUsageSummaryActivity</string>
+    <string name="config_networkOverLimitComponent" translatable="false">com.android.systemui/com.android.systemui.net.NetworkOverLimitActivity</string>
     <string name="config_dozeComponent" translatable="false">com.android.systemui/com.android.systemui.doze.DozeService</string>
     <!-- Meizu 20 Flyme 12.6 framework-res: physical pixels, centred hole. -->
     <string name="config_mainBuiltInDisplayCutout" translatable="false">M0,63.01m-30.73,0a30.73,30.73 0,1 1,61.46 0a30.73,30.73 0,1 1,-61.46 0</string>

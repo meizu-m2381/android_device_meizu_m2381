@@ -6,6 +6,8 @@
 <resources>
     <!-- Physical power button center (68.42mm from top edge on 1080x2400 panel). -->
     <dimen name="physical_power_button_center_screen_location_y">1043px</dimen>
+    <!-- Ultrasonic UDFPS sensor center fallback (y=1796 + 190/2 on 1080x2400 panel). -->
+    <dimen name="physical_fingerprint_sensor_center_screen_location_y">1891px</dimen>
     <item name="pixel_pitch" type="dimen" format="float">50</item>
     <dimen name="status_bar_icons_padding_end">0dp</dimen>
     <dimen name="status_bar_icons_padding_start">0dp</dimen>
