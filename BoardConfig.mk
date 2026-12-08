@@ -143,9 +143,9 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(M2381_FIRST_STAGE)
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(M2381_RECOVERY_MODULES)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules/modules.blocklist.vendor
 
-# 原厂 cmdline 实测子集（完整见 backup/meta/cmdline.txt）
+# 原厂 cmdline 实测子集（完整见 backup/meta/cmdline.txt）；默认关闭物理串口控制台输出以降低开销
 BOARD_KERNEL_CMDLINE := \
-    qcom_geni_serial.con_enabled=1 \
+    qcom_geni_serial.con_enabled=0 \
     nosoftlockup \
     page_poison=1 \
     sysrq_always_enabled \
@@ -159,7 +159,7 @@ BOARD_BOOTCONFIG := \
     androidboot.memcg=1 \
     androidboot.usbcontroller=a600000.dwc3 \
     androidboot.vendor.qspa.modem=enabled \
-    androidboot.console=ttyMSM0
+    androidboot.serialconsole=0
 
 BOARD_BOOT_HEADER_VERSION := 4
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
