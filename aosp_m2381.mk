@@ -17,7 +17,8 @@ PRODUCT_SOURCE_ROOT_DIRS += \
     -hardware/broadcom/wlan \
     -hardware/synaptics/wlan \
     -hardware/lineage/compat \
-    -hardware/lineage/interfaces/power-libperfmgr
+    -hardware/lineage/interfaces/power-libperfmgr \
+    -vendor/m2381-aosp-upstream/display-commonsys-intf
 
 # Supply QCOM SM8550 Soong namespaces in Product phase (read-only in AOSP BoardConfig).
 PRODUCT_SOONG_NAMESPACES += \

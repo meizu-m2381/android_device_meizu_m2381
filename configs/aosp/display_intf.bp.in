@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: Apache-2.0
+// Pure AOSP CP4A replacement for vendor/qcom/opensource/commonsys-intf/display/Android.bp.
+// Replaces LineageOS-specific cc_library_headers.export_cflags with standard AOSP
+// generated_headers + #include_next shims; staged by configure_aosp_tree.py only on
+// standalone AOSP trees.
+
+soong_namespace {
+}
+
+genrule {
+    name: "m2381_aosp_qti_gralloc_macro_shims",
+    out: [
+        "QtiGrallocPriv.h",
+        "gr_priv_handle.h",
+        "gralloc_priv.h",
+        "config/device_interface.h",
+    ],
+    cmd: "mkdir -p $(genDir)/config && " +
+         "for h in QtiGrallocPriv.h gr_priv_handle.h gralloc_priv.h; do " +
+         "printf '#ifndef GRALLOC_HANDLE_HAS_CUSTOM_CONTENT_MD_RESERVED_SIZE\n" +
+         "#define GRALLOC_HANDLE_HAS_CUSTOM_CONTENT_MD_RESERVED_SIZE 1\n" +
+         "#endif\n" +
+         "#ifndef GRALLOC_HANDLE_HAS_RESERVED_SIZE\n" +
+         "#define GRALLOC_HANDLE_HAS_RESERVED_SIZE 1\n" +
+         "#endif\n" +
+         "#include_next <%s>\n' \"$$h\" > $(genDir)/$$h; done && " +
+         "printf '#ifdef __cplusplus\n#include <mutex>\n#endif\n#include_next <config/device_interface.h>\n' " +
+         "> $(genDir)/config/device_interface.h",
+}
+
+cc_library_headers {
+    name: "m2381_aosp_qti_gralloc_macro_headers",
+    vendor_available: true,
+    generated_headers: ["m2381_aosp_qti_gralloc_macro_shims"],
+    export_generated_headers: ["m2381_aosp_qti_gralloc_macro_shims"],
+}
+
+cc_library_headers {
+    name: "m2381_aosp_qti_display_raw_headers",
+    vendor_available: true,
+    export_include_dirs: [
+        "gralloc",
+        "include",
+        "libqdmetadata",
+        "services",
+    ],
+}
+
+cc_library_headers {
+    name: "display_intf_headers",
+    vendor_available: true,
+    header_libs: [
+        "m2381_aosp_qti_gralloc_macro_headers",
+        "m2381_aosp_qti_display_raw_headers",
+    ],
+    export_header_lib_headers: [
+        "m2381_aosp_qti_gralloc_macro_headers",
+        "m2381_aosp_qti_display_raw_headers",
+    ],
+}
