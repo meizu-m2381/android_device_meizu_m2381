@@ -6,5 +6,5 @@
 
 runtime_resource_overlay {
     name: "SystemUIOverlayM2381",
-    product_specific: true,
+    device_specific: true,
 }
